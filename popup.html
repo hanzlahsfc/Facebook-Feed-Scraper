@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facebook Feed Scraper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <div class="brand">
+        <img src="logo.svg" alt="CZ logo" class="brand-logo">
+        <div>
+          <h1>Facebook Feed Scraper</h1>
+          <p class="subtitle">Extract active business pages from search feed posts</p>
+        </div>
+      </div>
+    </header>
+
+    <div id="errorBanner" class="error-banner hidden">
+      <span id="errorText"></span>
+      <button id="errorClose" class="error-close">&times;</button>
+    </div>
+
+    <section class="controls">
+      <div class="setting-row">
+        <label for="maxResults">Max results</label>
+        <input type="number" id="maxResults" value="100" min="1" max="500" step="10">
+      </div>
+
+      <div class="setting-row">
+        <label for="enrichedMode">
+          <span>Enriched mode</span>
+          <span class="hint">Opens each profile — extracts email, phone, bio</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="enrichedMode">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row stack-row">
+        <label>
+          <span>Required fields</span>
+          <span class="hint">Keep leads that match any selected field</span>
+        </label>
+        <div class="field-filters">
+          <label class="filter-check"><input type="checkbox" id="requireEmail"><span>Email</span></label>
+          <label class="filter-check"><input type="checkbox" id="requirePhone"><span>Phone</span></label>
+          <label class="filter-check"><input type="checkbox" id="requireWebsite"><span>Website</span></label>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <label>
+          <span>Scroll speed</span>
+          <span class="hint">Delay between scrolls (ms)</span>
+        </label>
+        <div class="delay-inputs">
+          <input type="number" id="delayMin" value="1200" min="100" max="5000" step="50" title="Min delay">
+          <span class="delay-sep">–</span>
+          <input type="number" id="delayMax" value="2000" min="200" max="10000" step="50" title="Max delay">
+        </div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="btnStart" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6V2z"/></svg>
+        Start Scraping
+      </button>
+      <button id="btnStop" class="btn btn-danger hidden">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="3" width="10" height="10" rx="1"/></svg>
+        Stop
+      </button>
+    </section>
+
+    <section id="progressSection" class="progress-section hidden">
+      <div class="progress-bar-track">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+      <div class="progress-info">
+        <span id="progressText">Preparing...</span>
+        <span id="progressCount" class="count">0 found</span>
+      </div>
+      <div class="progress-stats">
+        <span id="elapsedTime">0:00</span>
+      </div>
+    </section>
+
+    <section id="exportSection" class="export-section hidden">
+      <div class="export-header">
+        <h2>Export <span id="exportCount" class="count"></span></h2>
+        <button id="btnToggleColumns" class="btn-link">Columns ▾</button>
+      </div>
+
+      <div id="columnSelector" class="column-selector hidden">
+        <label class="col-check"><input type="checkbox" value="name" checked disabled><span>Business Name</span></label>
+        <label class="col-check"><input type="checkbox" value="emails" checked><span>Emails</span></label>
+        <label class="col-check"><input type="checkbox" value="phones" checked><span>Phones</span></label>
+        <label class="col-check"><input type="checkbox" value="website" checked><span>Website</span></label>
+        <label class="col-check"><input type="checkbox" value="description" checked><span>Description</span></label>
+        <label class="col-check"><input type="checkbox" value="post1" checked><span>Latest Post 1</span></label>
+        <label class="col-check"><input type="checkbox" value="post2" checked><span>Latest Post 2</span></label>
+        <label class="col-check"><input type="checkbox" value="url" checked><span>Facebook URL</span></label>
+        <label class="col-check"><input type="checkbox" value="scrapedAt"><span>Scraped At</span></label>
+      </div>
+
+      <div class="export-buttons">
+        <button id="btnCSV" class="btn btn-export">CSV</button>
+        <button id="btnJSON" class="btn btn-export btn-json">JSON</button>
+        <button id="btnCopy" class="btn btn-export btn-copy">Copy</button>
+      </div>
+
+      <div id="statsBar" class="stats-bar hidden">
+        <span id="statsDuration"></span>
+        <span id="statsRate"></span>
+      </div>
+    </section>
+
+    <section id="previewSection" class="preview-section hidden">
+      <div class="preview-header">
+        <h2>Preview</h2>
+        <button id="btnClosePreview" class="btn-link">Hide</button>
+      </div>
+      <div class="preview-table-wrap">
+        <table id="previewTable" class="preview-table">
+          <thead id="previewHead"></thead>
+          <tbody id="previewBody"></tbody>
+        </table>
+      </div>
+      <p class="preview-note" id="previewNote"></p>
+    </section>
+
+    <footer>
+      <p id="statusText" class="status">Ready</p>
+    </footer>
+
+  </div>
+
+  <script src="export.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
